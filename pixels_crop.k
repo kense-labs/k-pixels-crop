@@ -1,7 +1,7 @@
 namespace pixels_crop;
 
 import std;
-import .internal.core;
+import .internal.pixels_crop_core;
 
 struct CropSpec {
     src_w:    i64 = 4,
@@ -50,7 +50,7 @@ fn crop_rect(req: CropSpec&) -> CropResult {
             if sx < 0 || sx >= req.src_w || sy < 0 || sy >= req.src_h {
                 oob += 1;
             }
-            sum += core::sample_grid(req.src_w, req.src_h, sx, sy, req.policy, req.fill_val);
+            sum += pixels_crop_core::sample_grid(req.src_w, req.src_h, sx, sy, req.policy, req.fill_val);
         }
     }
     return CropResult { ok: true, rc: 0, out_w: req.cw, out_h: req.ch, pixel_sum: sum, oob_pixels: oob };

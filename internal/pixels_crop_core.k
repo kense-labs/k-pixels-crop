@@ -1,4 +1,4 @@
-namespace core;
+namespace pixels_crop_core;
 
 import std;
 
