@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 像素矩阵裁剪与填充算子，支持严格边界拒绝、夹紧(clamp)与常量填充策略，核算输出宽高与像素总和。",
+  "domain": "原图尺寸、裁剪起点(-1..2)、目标宽高(0..5)与边界策略(0..2)共 48 组裁剪验证。",
+  "mutant": [
+    "    if req.policy == 0 && (req.x < 0 || req.y < 0 || req.x + req.cw > req.src_w || req.y + req.ch > req.src_h) {",
+    "    if req.policy == 0 && (req.x < 0 || req.y < 0 || req.x + req.cw > req.src_w + 2 || req.y + req.ch > req.src_h) {"
+  ]
+}
