@@ -1,6 +1,6 @@
 # k-pixels-crop
 
-K1422 · 裁剪与填充 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1422 · 裁剪与填充 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K 像素矩阵裁剪与填充算子，支持严格边界拒绝、夹紧(clamp)与常量填充策略，核算输出宽高与像素总和。
 
@@ -11,7 +11,7 @@ K1422 · 裁剪与填充 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import pixels_crop;`：
 
 ```sh
-k add kense-labs/k-pixels-crop --version "^0.1.0"
+k add kense-labs/k-pixels-crop --version "^0.1.1"
 k lock
 k audit
 ```
