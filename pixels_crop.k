@@ -23,7 +23,7 @@ struct CropResult {
     oob_pixels: i64  = 0,
 }
 
-fn crop_diagnostic(rc: i64) -> const u8[:] {
+inline fn crop_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_dimensions"; }
     if rc == 2 { return "invalid_boundary_policy"; }
@@ -31,7 +31,7 @@ fn crop_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn crop_rect(req: CropSpec&) -> CropResult {
+inline fn crop_rect(req: CropSpec&) -> CropResult {
     if req.src_w <= 0 || req.src_h <= 0 || req.cw <= 0 || req.ch <= 0 || req.cw > 64 || req.ch > 64 {
         return CropResult { ok: false, rc: 1, .. };
     }
